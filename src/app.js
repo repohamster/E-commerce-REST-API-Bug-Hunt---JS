@@ -198,7 +198,7 @@ app.post('/api/orders', requireAuth, async (req, res, next) => {
       });
     }
 
-    const subtotal = orderItems.reduce((sum, item) => sum + item.unitPrice, 0);
+    const subtotal = orderItems.reduce((sum, item) => sum + (item.unitPrice * item.quantity), 0);
     const orderId = createId();
     const now = timestamp();
     const createOrder = db.transaction(() => {
