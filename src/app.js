@@ -93,7 +93,7 @@ app.get('/api/products', async (req, res, next) => {
       ${where}
       ORDER BY name ASC
       LIMIT ? OFFSET ?
-    `).all(...values, limit, page * limit);
+    `).all(...values, limit, (page-1) * limit);
     return res.json({ items, page, limit, total, pages: Math.ceil(total / limit) });
   } catch (error) {
     return next(error);
